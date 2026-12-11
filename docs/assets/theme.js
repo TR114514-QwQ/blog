@@ -57,10 +57,10 @@ document.addEventListener('DOMContentLoaded', function() {
             
             body {
                 border-radius: 15px;
-                margin: 10px auto;
-                min-height: calc(100vh - 20px);
+                margin: 32px auto;
+                min-height: calc(100vh - 64px);
                 max-width: 1200px;
-                width: calc(100% - 20px);
+                width: calc(100% - 64px);
                 background: var(--glass-body);
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
@@ -98,9 +98,9 @@ document.addEventListener('DOMContentLoaded', function() {
             @media (max-width: 768px) {
                 body {
                     border-radius: 10px;
-                    margin: 8px auto;
-                    min-height: calc(100vh - 16px);
-                    max-width: calc(100% - 16px);
+                    margin: 16px auto;
+                    min-height: calc(100vh - 32px);
+                    max-width: calc(100% - 32px);
                     width: auto;
                 }
                 .SideNav.border {
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const text = (content ? content.textContent : doc.querySelector('meta[name="description"]')?.content || '')
             .replace(/\\s+/g, '')
             .trim();
-        return Array.from(text).slice(0, 15).join('');
+        return Array.from(text).slice(0, 50).join('');
     };
 
     const addArticlePreviews = () => {
