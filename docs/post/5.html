@@ -10,13 +10,53 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="# 丑话说前头
+<meta name="description" content="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 
-我不是专业的反作弊developer，你就当参考看就行了。">
+# 反作弊的组成部分？
+
+主要分为
+
+- Check（检测）
+- Command（命令，没啥讲的）
+- Listener（有些叫Handler，都是一个东西，主要是在玩家加入时创建playerData，退出时清理啥的）
+- PlayerData（存储数据用的，比如lastLocation,sneaking,blocking之类的）
+
+然后你可能还需要一个Config系统，用来生成/加载`checks,yml`啥的
+
+以及一些`util`类来计算BoundingBox，AABB之类的
+
+# PacketEvents还是Protocollib？
+
+## NMS？
+
+在这里顺带讲一下`NMS`，这个其实就是`net.minecraft.server`的缩写
+NMS每个版本都不一样，你需要重新做适配/兼容
+NMS存放的其实就是服务器的代码，你使用它，可以更加底层的获取一些东西
+不过这些都是老资历用的了。">
 <meta property="og:title" content="反作弊参考">
-<meta property="og:description" content="# 丑话说前头
+<meta property="og:description" content="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 
-我不是专业的反作弊developer，你就当参考看就行了。">
+# 反作弊的组成部分？
+
+主要分为
+
+- Check（检测）
+- Command（命令，没啥讲的）
+- Listener（有些叫Handler，都是一个东西，主要是在玩家加入时创建playerData，退出时清理啥的）
+- PlayerData（存储数据用的，比如lastLocation,sneaking,blocking之类的）
+
+然后你可能还需要一个Config系统，用来生成/加载`checks,yml`啥的
+
+以及一些`util`类来计算BoundingBox，AABB之类的
+
+# PacketEvents还是Protocollib？
+
+## NMS？
+
+在这里顺带讲一下`NMS`，这个其实就是`net.minecraft.server`的缩写
+NMS每个版本都不一样，你需要重新做适配/兼容
+NMS存放的其实就是服务器的代码，你使用它，可以更加底层的获取一些东西
+不过这些都是老资历用的了。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="http://blog.traveler.dpdns.org/post/5.html">
 <meta property="og:image" content="http://q1.qlogo.cn/g?b=qq&nk=2197077248&s=100">
@@ -87,15 +127,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><h1>丑话说前头</h1>
-<p>我不是专业的反作弊developer，你就当参考看就行了。</p>
+<div class="markdown-body" id="postBody"><p>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
 <h1>反作弊的组成部分？</h1>
 <p>主要分为</p>
 <ul>
 <li>Check（检测）</li>
 <li>Command（命令，没啥讲的）</li>
-<li>PacketListener（有些叫PacketHandler，也有可能像hackclient是EventManager，都是一个东西）</li>
-<li>EventListener（与PacketListener类似，有些人可能会把packet和event写成一个EventManager）</li>
+<li>Listener（有些叫Handler，都是一个东西，主要是在玩家加入时创建playerData，退出时清理啥的）</li>
 <li>PlayerData（存储数据用的，比如lastLocation,sneaking,blocking之类的）</li>
 </ul>
 <p>然后你可能还需要一个Config系统，用来生成/加载<code class="notranslate">checks,yml</code>啥的</p>
@@ -120,7 +158,6 @@ NMS存放的其实就是服务器的代码，你使用它，可以更加底层�
 <li>稳定性（很多人反馈说：<code class="notranslate">它会导致不稳定问题，还会引发与原始数据包相关的问题</code>...）</li>
 </ul>
 <p>可能还会有其他的bug</p>
-<p>所以，选择PacketEvents！</p>
 <h2>PacketEvents</h2>
 <p><a href="https://github.com/retrooper/packetevents">README</a>说：</p>
 <pre class="notranslate"><code class="notranslate">PacketEvents 是一个专为 Minecraft Java 版设计的协议库，旨在方便数据包的处理与传输。
@@ -132,11 +169,33 @@ NMS存放的其实就是服务器的代码，你使用它，可以更加底层�
 <li>高稳定性</li>
 <li>多版本支持（通过数据包封装来实现，相较于反射更好）</li>
 </ul>
-<p>目前PacketEvents也在积极维护中<br>
-总之，你要是想写一个性能好的反作弊，首选PacketEvents</p>
+<p>PacketEvents也在维护中</p>
 <h1>代码方面</h1>
 <p>如果你不怎么会Minecraft相关的东西，你可以去参考一些开源的反作弊，如<a href="https://github.com/dw1e/FairFight/">FairFight（MIT协议）</a></p>
-<p>好了后面的以后再写</p></div>
+<p>我们可以先创建一个主类<code class="notranslate">com.example.Anticheat</code>，让他<code class="notranslate">extends JavaPlugin</code></p>
+<pre class="notranslate"><code class="notranslate">package com.example;
+
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class Anticheat extends JavaPlugin {
+    // 然后重写onEnable和onDisable以及onLoad方法
+    @Override
+    public void onLoad() {
+     // 这里是插件加载时的逻辑
+    }
+
+    @Override
+    public void onEnable() {
+    // 这里就是插件启动的逻辑
+    }
+
+    @Override
+    public void onDisable() {
+    // 这里就是插件关闭时的逻辑
+    }
+</code></pre>
+<p>我们了解了主类的具体方法后，就要去导入packetevents依赖并且初始化他了</p>
+<p>以后再写。。</p></div>
 <div style="font-size:small;margin-top:8px;float:right;">转载请注明出处</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
