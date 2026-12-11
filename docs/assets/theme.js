@@ -121,4 +121,79 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     document.head.appendChild(style);
+
+    const previewStyle = document.createElement('style');
+    previewStyle.textContent = `
+        .gmeek-list-copy {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .gmeek-list-preview {
+            overflow: hidden;
+            max-width: min(560px, 52vw);
+            color: var(--color-fg-muted, #656d76);
+            font-size: 13px;
+            line-height: 1.35;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 600px) {
+            .gmeek-list-preview { max-width: 52vw; }
+        }
+    `;
+    document.head.appendChild(previewStyle);
+
+    const previewCache = new Map();
+    const getPreviewText = (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const content = doc.querySelector('#postBody, .markdown-body');
+        const text = (content ? content.textContent : doc.querySelector('meta[name="description"]')?.content || '')
+            .replace(/\\s+/g, '')
+            .trim();
+        return Array.from(text).slice(0, 15).join('');
+    };
+
+    const addArticlePreviews = () => {
+        document.querySelectorAll('.SideNav a[href] .listTitle').forEach((title) => {
+            const item = title.closest('a[href]');
+            const titleRow = title.parentElement;
+            if (!item || !titleRow || title.dataset.previewReady === 'true') return;
+
+            title.dataset.previewReady = 'true';
+            const copy = document.createElement('span');
+            copy.className = 'gmeek-list-copy';
+            titleRow.insertBefore(copy, title);
+            copy.appendChild(title);
+
+            const preview = document.createElement('span');
+            preview.className = 'gmeek-list-preview';
+            preview.textContent = '正在读取摘要…';
+            copy.appendChild(preview);
+
+            const url = new URL(item.getAttribute('href'), window.location.href).href;
+            const cached = previewCache.get(url);
+            if (cached) {
+                preview.textContent = cached;
+                return;
+            }
+            fetch(url, { credentials: 'same-origin' })
+                .then((response) => response.ok ? response.text() : Promise.reject(response.status))
+                .then((html) => {
+                    const text = getPreviewText(html) || '暂无摘要';
+                    previewCache.set(url, text);
+                    preview.textContent = text;
+                })
+                .catch(() => {
+                    preview.textContent = '暂无摘要';
+                });
+        });
+    };
+
+    addArticlePreviews();
+    const sideNav = document.querySelector('.SideNav');
+    if (sideNav) {
+        new MutationObserver(addArticlePreviews).observe(sideNav, { childList: true, subtree: true });
+    }
 });
