@@ -35,18 +35,18 @@ document.addEventListener('DOMContentLoaded', function() {
         const backgroundUrl = getBackgroundUrl();
         style.innerHTML += `
             :root {
-                --glass-body: rgba(255, 255, 255, 0.55);
-                --glass-card: rgba(255, 255, 255, 0.40);
-                --glass-content: rgba(255, 255, 255, 0.30);
-                --glass-alert: rgba(255, 255, 255, 0.20);
-                --glass-border: rgba(163, 224, 228, 0.60);
+                --glass-body: rgba(255, 255, 255, 0.34);
+                --glass-card: rgba(255, 255, 255, 0.28);
+                --glass-content: rgba(255, 255, 255, 0.23);
+                --glass-alert: rgba(255, 255, 255, 0.18);
+                --glass-border: rgba(255, 255, 255, 0.62);
             }
             html[data-color-mode="dark"] {
-                --glass-body: rgba(20, 20, 30, 0.70);
-                --glass-card: rgba(20, 20, 30, 0.55);
-                --glass-content: rgba(20, 20, 30, 0.45);
-                --glass-alert: rgba(20, 20, 30, 0.35);
-                --glass-border: rgba(100, 180, 200, 0.60);
+                --glass-body: rgba(20, 20, 30, 0.48);
+                --glass-card: rgba(20, 20, 30, 0.38);
+                --glass-content: rgba(20, 20, 30, 0.30);
+                --glass-alert: rgba(20, 20, 30, 0.24);
+                --glass-border: rgba(190, 235, 255, 0.38);
             }
 
             html {
@@ -57,31 +57,44 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             body {
-                border-radius: 15px;
+                border-radius: 24px;
                 margin: 48px auto;
                 min-height: calc(100vh - 96px);
                 max-width: 1200px;
-                width: calc(100% - 64px);
-                background: var(--glass-body);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                width: calc(100% - 96px);
+                background: linear-gradient(135deg, rgba(255,255,255,.18), var(--glass-body) 45%, rgba(255,255,255,.10));
+                border: 1px solid var(--glass-border);
+                backdrop-filter: blur(24px) saturate(145%);
+                -webkit-backdrop-filter: blur(24px) saturate(145%);
+                box-shadow: 0 24px 70px rgba(20, 30, 50, .20), inset 0 1px 0 rgba(255,255,255,.42);
             }
             
             .SideNav.border {
-                border-radius: 10px;
+                border-radius: 18px;
                 overflow: hidden;
-                background: var(--glass-card);
-                backdrop-filter: blur(4px);
-                -webkit-backdrop-filter: blur(4px);
+                background: linear-gradient(145deg, rgba(255,255,255,.22), var(--glass-card));
+                border: 1px solid var(--glass-border);
+                backdrop-filter: blur(18px) saturate(135%);
+                -webkit-backdrop-filter: blur(18px) saturate(135%);
+                box-shadow: 0 12px 35px rgba(20, 30, 50, .14), inset 0 1px 0 rgba(255,255,255,.34);
+            }
+
+            .SideNav-item {
+                background: transparent !important;
+                transition: background-color .2s ease, transform .2s ease;
+            }
+            .SideNav-item:hover {
+                background: rgba(255, 255, 255, .16) !important;
             }
             
             .markdown-body {
-                background: var(--glass-content);
-                backdrop-filter: blur(4px);
-                -webkit-backdrop-filter: blur(4px);
+                background: linear-gradient(145deg, rgba(255,255,255,.18), var(--glass-content));
+                border: 1px solid var(--glass-border);
+                backdrop-filter: blur(18px) saturate(135%);
+                -webkit-backdrop-filter: blur(18px) saturate(135%);
                 padding: 20px;
-                border-radius: 10px;
+                border-radius: 18px;
+                box-shadow: 0 12px 35px rgba(20, 30, 50, .12), inset 0 1px 0 rgba(255,255,255,.30);
             }
 
             .markdown-body img {
@@ -90,10 +103,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             .markdown-alert {
-                border-radius: 10px;
+                border-radius: 14px;
                 background: var(--glass-alert);
-                backdrop-filter: blur(2px);
-                -webkit-backdrop-filter: blur(2px);
+                border: 1px solid var(--glass-border);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
             }
             
             @media (max-width: 768px) {
@@ -105,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     width: auto;
                 }
                 .SideNav.border {
-                    border-radius: 8px;
+                    border-radius: 14px;
                 }
                 .markdown-body img {
                     border-radius: 8px;
