@@ -8,12 +8,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const currentPath = window.location.pathname.toLowerCase();
     const currentPage = currentPath.split('/').pop();
+    const currentPageName = currentPage.replace(/\.html$/, '');
     
     const shouldApplyStyles = () => {
         if (currentPath.includes('/post')) return true;
         if (currentPage.startsWith('page') && currentPage.endsWith('.html')) return true;
-        const allowedPages = ['about.html', 'link.html', 'tag.html'];
-        if (allowedPages.includes(currentPage)) return true;
+        const allowedPages = ['about', 'link', 'tag'];
+        if (allowedPages.includes(currentPageName)) return true;
         if (currentPage === 'index.html' || currentPage === '' || currentPath.endsWith('/')) return true;
         return false;
     };
@@ -57,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function() {
             
             body {
                 border-radius: 15px;
-                margin: 32px auto;
-                min-height: calc(100vh - 64px);
+                margin: 48px auto;
+                min-height: calc(100vh - 96px);
                 max-width: 1200px;
                 width: calc(100% - 64px);
                 background: var(--glass-body);
@@ -98,9 +99,9 @@ document.addEventListener('DOMContentLoaded', function() {
             @media (max-width: 768px) {
                 body {
                     border-radius: 10px;
-                    margin: 16px auto;
-                    min-height: calc(100vh - 32px);
-                    max-width: calc(100% - 32px);
+                    margin: 24px auto;
+                    min-height: calc(100vh - 48px);
+                    max-width: calc(100% - 48px);
                     width: auto;
                 }
                 .SideNav.border {
