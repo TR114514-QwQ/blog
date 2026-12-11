@@ -64,9 +64,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 width: calc(100% - 96px);
                 background: linear-gradient(135deg, rgba(255,255,255,.18), var(--glass-body) 45%, rgba(255,255,255,.10));
                 border: 1px solid var(--glass-border);
+                position: relative;
+                box-shadow: 0 24px 70px rgba(20, 30, 50, .20), inset 0 1px 0 rgba(255,255,255,.42);
+            }
+
+            body::before {
+                content: "";
+                position: absolute;
+                z-index: 0;
+                inset: 0;
+                border-radius: inherit;
+                background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
                 backdrop-filter: blur(24px) saturate(145%);
                 -webkit-backdrop-filter: blur(24px) saturate(145%);
-                box-shadow: 0 24px 70px rgba(20, 30, 50, .20), inset 0 1px 0 rgba(255,255,255,.42);
+                pointer-events: none;
+            }
+
+            body > * {
+                position: relative;
+                z-index: 1;
             }
             
             .SideNav.border {
