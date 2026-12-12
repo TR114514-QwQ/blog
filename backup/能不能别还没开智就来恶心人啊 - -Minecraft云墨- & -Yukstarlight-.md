@@ -1,7 +1,7 @@
-首先呢，这个云墨应该是一个14岁还在[青春期](httpsbaike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
+首先呢，这个云墨应该是一个14岁还在[青春期](https://baike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
 
 ### 神的项目
-首先呢，他的项目全是用[deepseek](https://deepseek.com/)官方的api写的，搭配dsh也是让他享受到了[wish coding](https://zhuanlan.zhihu.com/p/2030298057770791424)的乐趣
+他的项目全是用[deepseek](https://deepseek.com/)官方的api写的，搭配dsh也是让他享受到了[wish coding](https://zhuanlan.zhihu.com/p/2030298057770791424)的乐趣
 
 你可以看到，他居然写了两个NekoType的[HTML](https://developer.mozilla.org/zh-CN/docs/Web/HTML)狗屎，而不是在原来的狗屎上继续拉屎
 `Gmeek-html<img width="300" height="200" alt="image" src="https://blog.traveler.dpdns.org/images/7/1.png" />`
@@ -56,6 +56,7 @@ pages怎么打下来的？
 `Gmeek-html<img width="257" height="233" alt="QQ_2026-12-11_17-07-01" src="https://blog.traveler.dpdns.org/images/7/9.png" />`
 
 在这里冒昧问一下，cc和ddos怎么把github pages打下来？这真的很难评价
+而且cc和ddos两者都可以攻击ip和域名，只是他们攻击的类型不同，一个消耗带宽，一个消耗资源
 
 `Gmeek-html<img width="338" height="120" alt="QQ_2026-12-11_17-08-51" src="https://blog.traveler.dpdns.org/images/7/10.png" />`
 
@@ -82,8 +83,7 @@ pages怎么打下来的？
 
 `我们的shizuku`
 
-
-好了这个人之前发收款码而非赞助码被开户，公布到了某个神秘论坛上面（我不知道是哪个，别问我），随后他便掏出自己的kali虚拟机的图片，但是最后啥也没做，单纯截了个图，之前甚至还找我要我的ip，可惜我没有公网😂
+好了这个人之前发收款码而非赞助码被开盒，公布到了某个神秘论坛上面（我不知道是哪个，别问我），随后他便掏出自己的kali虚拟机的图片，但是最后啥也没做，单纯截了个图，之前甚至还找我要我的ip，可惜我没有公网😂
 
 最后经deepseek-v4.1-flash评价为：
 
