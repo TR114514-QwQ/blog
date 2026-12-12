@@ -128,14 +128,24 @@ document.addEventListener('DOMContentLoaded', function() {
             
             @media (max-width: 768px) {
                 body {
-                    border-radius: 10px;
-                    margin: 24px auto;
-                    min-height: calc(100vh - 48px);
-                    max-width: calc(100% - 48px);
-                    width: auto;
+                    border-radius: 0;
+                    margin: 0;
+                    min-height: 100vh;
+                    max-width: none;
+                    width: 100%;
+                }
+                body::before {
+                    backdrop-filter: blur(8px) saturate(120%);
+                    -webkit-backdrop-filter: blur(8px) saturate(120%);
                 }
                 .SideNav.border {
                     border-radius: 14px;
+                    backdrop-filter: blur(8px) saturate(120%);
+                    -webkit-backdrop-filter: blur(8px) saturate(120%);
+                }
+                .markdown-body {
+                    backdrop-filter: blur(8px) saturate(120%);
+                    -webkit-backdrop-filter: blur(8px) saturate(120%);
                 }
                 .markdown-body img {
                     border-radius: 8px;
