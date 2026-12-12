@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>TR114514の博客</title><link>http://blog.traveler.dpdns.org</link><description>“失败也是我需要的，它和成功对我一样有价值。” —— 爱迪生</description><copyright>TR114514の博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>http://q1.qlogo.cn/g?b=qq&amp;nk=2197077248&amp;s=100</url><title>avatar</title><link>http://blog.traveler.dpdns.org</link></image><lastBuildDate>Sat, 12 Dec 2026 06:07:04 +0000</lastBuildDate><managingEditor>TR114514の博客</managingEditor><ttl>60</ttl><webMaster>TR114514の博客</webMaster><item><title>能不能别还没开智就来恶心人啊 | "Minecraft云墨" &amp; "Yukstarlight"</title><link>http://blog.traveler.dpdns.org/post/7.html</link><description>首先呢，这个云墨应该是一个14岁还在[青春期](https://baike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>TR114514の博客</title><link>http://blog.traveler.dpdns.org</link><description>“失败也是我需要的，它和成功对我一样有价值。” —— 爱迪生</description><copyright>TR114514の博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>http://q1.qlogo.cn/g?b=qq&amp;nk=2197077248&amp;s=100</url><title>avatar</title><link>http://blog.traveler.dpdns.org</link></image><lastBuildDate>Sat, 12 Dec 2026 07:17:50 +0000</lastBuildDate><managingEditor>TR114514の博客</managingEditor><ttl>60</ttl><webMaster>TR114514の博客</webMaster><item><title>能不能别还没开智就来恶心人啊 | "Minecraft云墨" &amp; "Yukstarlight"</title><link>http://blog.traveler.dpdns.org/post/7.html</link><description>首先呢，这个云墨应该是一个14岁还在[青春期](https://baike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
 
 ### 神的项目
 他的项目全是用[deepseek](https://deepseek.com/)官方的api写的，搭配dsh也是让他享受到了[wish coding](https://zhuanlan.zhihu.com/p/2030298057770791424)的乐趣
@@ -116,10 +116,7 @@ pages怎么打下来的？
 在这里顺带讲一下`NMS`，这个其实就是`net.minecraft.server`的缩写
 NMS每个版本都不一样，你需要重新做适配/兼容
 NMS存放的其实就是服务器的代码，你使用它，可以更加底层的获取一些东西
-不过这些都是老资历用的了。</description><guid isPermaLink="true">http://blog.traveler.dpdns.org/post/5.html</guid><pubDate>Fri, 14 Aug 2026 00:19:24 +0000</pubDate></item><item><title>UwU</title><link>http://blog.traveler.dpdns.org/post/4.html</link><description>UwU
-证明我还活着。</description><guid isPermaLink="true">http://blog.traveler.dpdns.org/post/4.html</guid><pubDate>Sat, 25 Jul 2026 04:54:15 +0000</pubDate></item><item><title>Augustus破解版</title><link>http://blog.traveler.dpdns.org/post/3.html</link><description>在此处下载
-
-[Click Me](https://github.com/TR114514-QwQ/augustus-backdoor-deleted/releases)。</description><guid isPermaLink="true">http://blog.traveler.dpdns.org/post/3.html</guid><pubDate>Sun, 19 Apr 2026 06:43:48 +0000</pubDate></item><item><title>测试</title><link>http://blog.traveler.dpdns.org/post/1.html</link><description># 测试
+不过这些都是老资历用的了。</description><guid isPermaLink="true">http://blog.traveler.dpdns.org/post/5.html</guid><pubDate>Fri, 14 Aug 2026 00:19:24 +0000</pubDate></item><item><title>测试</title><link>http://blog.traveler.dpdns.org/post/1.html</link><description># 测试
 ## 测试
 ### 测试
 #### 测试
