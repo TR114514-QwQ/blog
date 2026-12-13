@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
             text-decoration: none;
         }
         a.SideNav-item > .d-flex {
-            display: grid;
+            display: grid !important;
             flex: 1 1 220px;
             grid-template-columns: 16px minmax(0, 1fr);
             grid-template-rows: auto auto;
@@ -227,12 +227,15 @@ document.addEventListener('DOMContentLoaded', function () {
         .SideNav-icon {
             grid-column: 1;
             grid-row: 1 / span 2;
+            width: 16px;
+            height: 16px;
             margin: 0;
             fill: var(--md-primary);
         }
         .listTitle {
             grid-column: 2;
             grid-row: 1;
+            display: block;
             min-width: 0;
             max-width: 100%;
             overflow: hidden;
@@ -246,6 +249,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .gmeek-list-preview {
             grid-column: 2;
             grid-row: 2;
+            display: block;
             width: 100%;
             min-width: 0;
             max-width: 100%;
@@ -265,6 +269,15 @@ document.addEventListener('DOMContentLoaded', function () {
             gap: 6px;
             margin-left: auto;
             white-space: nowrap;
+        }
+        .listLabels object {
+            display: inline-block;
+            width: auto !important;
+            height: auto !important;
+            max-width: none !important;
+            max-height: none !important;
+            overflow: visible;
+            vertical-align: middle;
         }
 
         .Label {
