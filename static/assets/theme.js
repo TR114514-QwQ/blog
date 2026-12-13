@@ -127,6 +127,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .tagTitle {
             flex: 1 1 auto;
             min-width: 0;
+            max-width: none;
             margin: 0;
             color: var(--md-on-surface);
             font-family: var(--md-font);
@@ -134,6 +135,12 @@ document.addEventListener('DOMContentLoaded', function () {
             font-weight: 700;
             line-height: 1.3;
             overflow-wrap: anywhere;
+        }
+        .tagTitle {
+            display: block !important;
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
         }
 
         .title-right {
@@ -209,18 +216,23 @@ document.addEventListener('DOMContentLoaded', function () {
             text-decoration: none;
         }
         a.SideNav-item > .d-flex {
-            display: flex;
+            display: grid;
             flex: 1 1 220px;
-            flex-wrap: wrap;
+            grid-template-columns: 16px minmax(0, 1fr);
+            grid-template-rows: auto auto;
             align-items: center;
+            column-gap: 10px;
             min-width: 0;
         }
         .SideNav-icon {
-            flex: 0 0 auto;
-            margin: 0 10px 0 0;
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            margin: 0;
             fill: var(--md-primary);
         }
         .listTitle {
+            grid-column: 2;
+            grid-row: 1;
             min-width: 0;
             max-width: 100%;
             overflow: hidden;
@@ -232,8 +244,11 @@ document.addEventListener('DOMContentLoaded', function () {
             white-space: nowrap;
         }
         .gmeek-list-preview {
-            flex: 0 0 100%;
-            max-width: min(620px, 70vw);
+            grid-column: 2;
+            grid-row: 2;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
             margin-top: 3px;
             overflow: hidden;
             color: var(--md-on-surface-variant);
@@ -255,6 +270,9 @@ document.addEventListener('DOMContentLoaded', function () {
         .Label {
             display: inline-flex;
             align-items: center;
+            flex: 0 0 auto;
+            width: auto;
+            max-width: none;
             margin: 0;
             padding: 3px 10px;
             border: 0;
@@ -265,6 +283,7 @@ document.addEventListener('DOMContentLoaded', function () {
             font-size: 12px;
             font-weight: 600;
             line-height: 18px;
+            overflow: visible;
             white-space: nowrap;
         }
         .Label a { color: inherit !important; text-decoration: none; }
@@ -475,6 +494,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .title-left { gap: 8px; }
             .title-left a, a.blogTitle { font-size: 18px; }
             .postTitle, .tagTitle { font-size: 20px; }
+            .tagTitle { flex-basis: 100%; }
             #header a.btn, #header button.btn { width: 38px; height: 38px; }
             #content { padding: 18px 14px 6px; }
             .subnav-search { gap: 5px; }
