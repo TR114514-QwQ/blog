@@ -1,36 +1,27 @@
 function createTOC() {
-    var tocElement = document.createElement('div');
-    tocElement.className = 'toc';
-
-    var contentContainer = document.getElementById('content');
-
-    if (!contentContainer) {
-        return;
-    }
+    const contentContainer = document.getElementById('content');
+    if (!contentContainer) return;
 
     const headings = contentContainer.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    if (!headings.length) return;
 
-    if (headings.length === 0) {
-        return;
-    }
+    const tocElement = document.createElement('nav');
+    tocElement.className = 'toc';
+    tocElement.setAttribute('aria-label', '文章目录');
 
-    tocElement.insertAdjacentHTML(
-        'afterbegin',
-        '<div class="toc-title">文章目录</div>'
-    );
+    const title = document.createElement('div');
+    title.className = 'toc-title';
+    title.textContent = '文章目录';
+    tocElement.appendChild(title);
 
     const usedIds = new Set();
 
-    headings.forEach(function (heading, index) {
+    headings.forEach(function (heading) {
         if (!heading.id) {
-            let baseId = heading.textContent
+            const baseId = heading.textContent
                 .trim()
                 .replace(/\s+/g, '-')
-                .toLowerCase();
-
-            if (!baseId) {
-                baseId = 'heading';
-            }
+                .toLowerCase() || 'heading';
 
             let headingId = baseId;
             let count = 1;
@@ -46,149 +37,145 @@ function createTOC() {
         usedIds.add(heading.id);
 
         const link = document.createElement('a');
-        link.href = '#' + heading.id;
+        link.href = '#' + encodeURIComponent(heading.id);
         link.textContent = heading.textContent.trim();
         link.className = 'toc-link';
 
-        const level = parseInt(heading.tagName.charAt(1), 10);
-        link.style.paddingLeft = ((level - 1) * 10) + 'px';
+        const level = Number(heading.tagName.slice(1));
+        link.style.setProperty('--toc-level', String(level - 1));
 
         tocElement.appendChild(link);
     });
 
-    tocElement.insertAdjacentHTML(
-        'beforeend',
-        '<a class="toc-end" href="javascript:void(0)">返回顶部</a>'
-    );
+    const topLink = document.createElement('a');
+    topLink.className = 'toc-end';
+    topLink.href = '#';
+    topLink.textContent = '返回顶部';
+    tocElement.appendChild(topLink);
 
-    /*
-     * 把目录放到 html 下，而不是 content/card 里面。
-     * 这样它不会被中间卡片限制。
-     */
+    topLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     document.documentElement.appendChild(tocElement);
 
-    const tocEnd = tocElement.querySelector('.toc-end');
+    if ('IntersectionObserver' in window) {
+        const headingObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
 
-    if (tocEnd) {
-        tocEnd.addEventListener('click', function () {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+                tocElement.querySelectorAll('.toc-link').forEach(function (link) {
+                    link.classList.toggle(
+                        'is-active',
+                        decodeURIComponent(link.hash.slice(1)) === entry.target.id
+                    );
+                });
             });
+        }, {
+            rootMargin: '-15% 0px -70% 0px'
+        });
+
+        headings.forEach(function (heading) {
+            headingObserver.observe(heading);
         });
     }
+
+    const updateTopLink = function () {
+        topLink.classList.toggle(
+            'is-visible',
+            window.scrollY > 160
+        );
+    };
+
+    window.addEventListener('scroll', updateTopLink, { passive: true });
+    updateTopLink();
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    createTOC();
+function installTOCStyles() {
+    if (document.getElementById('gmeek-toc-style')) return;
 
-    const css = `
+    const style = document.createElement('style');
+    style.id = 'gmeek-toc-style';
+    style.textContent = `
         .toc {
             position: fixed !important;
-            z-index: 999999 !important;
-
-            top: 120px !important;
-            right: max(20px, calc((100vw - 1200px) / 2 - 240px)) !important;
+            z-index: 1000 !important;
+            top: 112px !important;
+            right: max(24px, calc((100vw - 1080px) / 2 - 244px)) !important;
             left: auto !important;
             transform: none !important;
 
             box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
             width: 220px;
-            max-height: calc(100vh - 160px);
+            max-height: calc(100vh - 144px);
+            padding: 8px;
             overflow-y: auto;
 
-            padding: 12px;
+            border: 1px solid var(--md-outline-variant, #cac4d0);
+            border-radius: 16px;
+            background: var(--md-surface, #fffbfe);
+            color: var(--md-on-surface, #1c1b1f);
+            box-shadow: var(--md-shadow-2, 0 3px 8px rgba(0, 0, 0, .14));
 
-            border: 1px solid rgba(255, 255, 255, .55);
-            border-radius: 18px;
-
-            background: rgba(255, 255, 255, .28);
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
-
-            box-shadow:
-                0 12px 35px rgba(20, 30, 50, .18),
-                inset 0 1px 0 rgba(255, 255, 255, .45);
-
-            color: var(--color-fg-default, #24292f);
             scrollbar-width: thin;
-        }
-
-        html[data-color-mode="dark"] .toc {
-            border-color: rgba(210, 230, 255, .30);
-            background: rgba(25, 30, 45, .42);
-            box-shadow:
-                0 12px 35px rgba(0, 0, 0, .32),
-                inset 0 1px 0 rgba(255, 255, 255, .18);
-            color: var(--color-fg-default, #e6edf3);
+            scrollbar-color: var(--md-outline, #79747e) transparent;
         }
 
         .toc-title {
-            padding-bottom: 8px;
-            margin-bottom: 4px;
-
-            border-bottom: 1px solid rgba(255, 255, 255, .45);
-
-            font-size: 16px;
-            font-weight: bold;
-            line-height: 1.5;
-            text-align: center;
-        }
-
-        html[data-color-mode="dark"] .toc-title {
-            border-bottom-color: rgba(255, 255, 255, .20);
+            position: sticky;
+            top: -8px;
+            z-index: 1;
+            padding: 12px 12px 10px;
+            border-bottom: 1px solid var(--md-outline-variant, #cac4d0);
+            background: var(--md-surface, #fffbfe);
+            color: var(--md-on-surface, #1c1b1f);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
         }
 
         .toc-link,
         .toc-end {
             display: block;
-
-            padding: 6px 4px;
-
-            border-bottom: 1px solid rgba(255, 255, 255, .25);
-
-            color: inherit !important;
+            box-sizing: border-box;
+            padding: 8px 10px 8px calc(10px + var(--toc-level, 0) * 12px);
+            border-radius: 10px;
+            color: var(--md-on-surface-variant, #49454f) !important;
+            font-size: 13px;
+            line-height: 1.45;
             text-decoration: none !important;
-            font-size: 14px;
-            line-height: 1.5;
-
-            transition:
-                background-color .18s ease,
-                transform .18s ease;
-        }
-
-        html[data-color-mode="dark"] .toc-link,
-        html[data-color-mode="dark"] .toc-end {
-            border-bottom-color: rgba(255, 255, 255, .14);
+            overflow-wrap: anywhere;
+            transition: background-color .15s ease, color .15s ease;
         }
 
         .toc-link:hover,
         .toc-end:hover {
-            border-radius: 8px;
-            background: rgba(255, 255, 255, .25);
-            transform: translateX(2px);
+            background: var(--md-surface-container, #f3edf7);
+            color: var(--md-primary, #6750a4) !important;
         }
 
-        html[data-color-mode="dark"] .toc-link:hover,
-        html[data-color-mode="dark"] .toc-end:hover {
-            background: rgba(255, 255, 255, .14);
-        }
-
-        .toc-link:last-of-type {
-            border-bottom: none;
+        .toc-link.is-active {
+            background: var(--md-secondary-container, #e8def8);
+            color: var(--md-on-secondary-container, #1d192b) !important;
+            font-weight: 600;
         }
 
         .toc-end {
-            margin-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, .25);
-            border-bottom: none;
-            cursor: pointer;
-            font-weight: bold;
+            display: none;
+            margin-top: 6px;
+            padding: 9px 12px;
+            border-top: 1px solid var(--md-outline-variant, #cac4d0);
+            border-radius: 0 0 10px 10px;
+            color: var(--md-primary, #6750a4) !important;
+            font-weight: 600;
             text-align: center;
         }
 
-        html[data-color-mode="dark"] .toc-end {
-            border-top-color: rgba(255, 255, 255, .14);
+        .toc-end.is-visible {
+            display: block;
         }
 
         @media (max-width: 1500px) {
@@ -202,10 +189,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 top: auto !important;
                 right: 16px !important;
                 bottom: 16px !important;
-                left: auto !important;
-
                 width: min(280px, calc(100vw - 32px));
-                max-height: 45vh;
+                max-height: 42vh;
+            }
+
+            .toc-title {
+                top: -8px;
             }
         }
 
@@ -214,34 +203,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 right: 10px !important;
                 bottom: 10px !important;
                 width: calc(100vw - 20px);
+                max-height: 38vh;
             }
         }
     `;
 
-    const style = document.createElement('style');
-    style.id = 'gmeek-toc-style';
-    style.textContent = css;
     document.head.appendChild(style);
+}
 
-    window.addEventListener('scroll', function () {
-        const backToTopButton = document.querySelector('.toc-end');
+function initTOC() {
+    installTOCStyles();
+    createTOC();
+}
 
-        if (!backToTopButton) {
-            return;
-        }
-
-        if (
-            document.body.scrollTop > 20 ||
-            document.documentElement.scrollTop > 20
-        ) {
-            backToTopButton.style.visibility = 'visible';
-        } else {
-            backToTopButton.style.visibility = 'hidden';
-        }
-    });
-
-    console.log(
-        '%c GmeekTOC Plugins ',
-        'padding:5px 0;background:#C333D0;color:#fff'
-    );
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTOC, { once: true });
+} else {
+    initTOC();
+}
