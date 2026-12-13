@@ -12,7 +12,7 @@
 
 `Gmeek-html<img width="500" height="50" alt="image" src="https://blog.traveler.dpdns.org/images/7/2.png" />`
 
-并且使用了高贵的[proguard]()对自己的开源项目进行了一个混淆
+他甚至使用了高贵的[proguard]()对自己的开源项目进行了一个混淆
 
 `Gmeek-html<img width="940" height="50" alt="image" src="https://blog.traveler.dpdns.org/images/7/3.png" />`
 
@@ -29,6 +29,29 @@
 `Gmeek-html<img width="759" height="333" alt="image" src="https://blog.traveler.dpdns.org/images/7/5-2.png" />`
 
 其他的类也是一样，就不多说了
+
+然后呢，你可以发现他有一个`commit`: [feat: 检测到喵喵助手时提示卸载，跳转应用信息页（7 语言）](https://github.com/Yukstarlight/NekoType/commit/5fc9f02236ac8dbb7335fd16c8c61fed2b67a53c)
+
+`Gmeek-html<img width="759" height="333" alt="image" src="https://blog.traveler.dpdns.org/images/7/17.png" />`
+
+是的，你没看错，他为了自己高贵的NekoType开源软件，居然针对另一个具有同样效果的软件
+这不很明显的[恶意不兼容](https://qks.swupl.edu.cn/docs/2021-11/20211128131031972889.pdf)吗
+打着“开源”的旗号，去扼杀另外一款相似的软件
+
+继续翻`commit`，你还能发现他在之前的版本里面申请了[短信权限](https://sspai.com/post/23132)
+
+`Gmeek-html<img width="759" height="333" alt="image" src="https://blog.traveler.dpdns.org/images/7/18.png" />`
+
+虽然这不代表他写了后门，但是他在官网明显写了`权限最小化`，这种[左右脑互搏](https://health.baidu.com/m/detail/ar_6778918713971224373)的现象还是挺搞笑的
+
+总之，这个`NekoType`就是用DeepSeek拉的一坨屎
+
+回到他的主页
+你可以发现他置顶了一个叫做[精液](https://baike.baidu.com/item/%E7%B2%BE%E6%B6%B2/787167)性能优化的仓库
+打开它，你就会发现它其实就是一个1.21.4的[Minecraft](https://minecraft.net) Fabric整合包，里面的内容也没多少
+就是vulkanMod加上一堆优化模组
+
+其他仓库也是十分搞笑，我就不一个个说了
 
 ### 高级对话
 
@@ -60,11 +83,19 @@ pages怎么打下来的？
 
 `Gmeek-html<img width="338" height="120" alt="QQ_2026-12-11_17-08-51" src="https://blog.traveler.dpdns.org/images/7/10.png" />`
 
+```
+域名怎么不能攻击？
+```
+
 `Gmeek-html<img width="312" height="533" alt="QQ_2026-12-11_17-09-57" src="https://blog.traveler.dpdns.org/images/7/11.png" />`
 
 `Gmeek-html<img width="1149" height="495" alt="QQ_2026-12-11_17-10-03" src="https://blog.traveler.dpdns.org/images/7/11-1.png" />`
 
+啥都要打码
+
 `Gmeek-html<img width="1161" height="445" alt="QQ_2026-12-11_17-10-36" src="https://blog.traveler.dpdns.org/images/7/12.png" />`
+
+"我们软件没root"
 
 `Gmeek-html<img width="455" height="363" alt="QQ_2026-12-11_17-20-47" src="https://blog.traveler.dpdns.org/images/7/14.png" />`
 

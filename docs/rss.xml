@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>TR114514の博客</title><link>http://blog.traveler.dpdns.org</link><description>“失败也是我需要的，它和成功对我一样有价值。” —— 爱迪生</description><copyright>TR114514の博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>http://q1.qlogo.cn/g?b=qq&amp;nk=2197077248&amp;s=100</url><title>avatar</title><link>http://blog.traveler.dpdns.org</link></image><lastBuildDate>Sun, 13 Dec 2026 09:07:20 +0000</lastBuildDate><managingEditor>TR114514の博客</managingEditor><ttl>60</ttl><webMaster>TR114514の博客</webMaster><item><title>DeepSeek最佳使用者，100w以内最好的文本改写工具 - NekoType | "Minecraft云墨" &amp; "Yukstarlight"</title><link>http://blog.traveler.dpdns.org/post/7.html</link><description>首先呢，这个云墨应该是一个14岁还在[青春期](https://baike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>TR114514の博客</title><link>http://blog.traveler.dpdns.org</link><description>“失败也是我需要的，它和成功对我一样有价值。” —— 爱迪生</description><copyright>TR114514の博客</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>http://q1.qlogo.cn/g?b=qq&amp;nk=2197077248&amp;s=100</url><title>avatar</title><link>http://blog.traveler.dpdns.org</link></image><lastBuildDate>Sun, 13 Dec 2026 09:42:16 +0000</lastBuildDate><managingEditor>TR114514の博客</managingEditor><ttl>60</ttl><webMaster>TR114514の博客</webMaster><item><title>DeepSeek最佳使用者，100w以内最好的文本改写工具 - NekoType | "Minecraft云墨" &amp; "Yukstarlight"</title><link>http://blog.traveler.dpdns.org/post/7.html</link><description>首先呢，这个云墨应该是一个14岁还在[青春期](https://baike.baidu.com)的男生啊，真名呢，应该叫做张渊皓，这个名字也是特别的好听，然后呢，他也是和我撞名了，我在用TR114514，他也用过TR114514，现在则是使用TR114512，其他的不多说，直接进入正题
 
 ### 神的项目
 他的项目全是用[deepseek](https://deepseek.com/)官方的api写的，搭配dsh也是让他享受到了[wish coding](https://zhuanlan.zhihu.com/p/2030298057770791424)的乐趣
@@ -13,7 +13,7 @@
 
 `Gmeek-html&lt;img width='500' height='50' alt='image' src='https://blog.traveler.dpdns.org/images/7/2.png' /&gt;`
 
-并且使用了高贵的[proguard]()对自己的开源项目进行了一个混淆
+他甚至使用了高贵的[proguard]()对自己的开源项目进行了一个混淆
 
 `Gmeek-html&lt;img width='940' height='50' alt='image' src='https://blog.traveler.dpdns.org/images/7/3.png' /&gt;`
 
@@ -30,6 +30,29 @@
 `Gmeek-html&lt;img width='759' height='333' alt='image' src='https://blog.traveler.dpdns.org/images/7/5-2.png' /&gt;`
 
 其他的类也是一样，就不多说了
+
+然后呢，你可以发现他有一个`commit`: [feat: 检测到喵喵助手时提示卸载，跳转应用信息页（7 语言）](https://github.com/Yukstarlight/NekoType/commit/5fc9f02236ac8dbb7335fd16c8c61fed2b67a53c)
+
+`Gmeek-html&lt;img width='759' height='333' alt='image' src='https://blog.traveler.dpdns.org/images/7/17.png' /&gt;`
+
+是的，你没看错，他为了自己高贵的NekoType开源软件，居然针对另一个具有同样效果的软件
+这不很明显的[恶意不兼容](https://qks.swupl.edu.cn/docs/2021-11/20211128131031972889.pdf)吗
+打着“开源”的旗号，去扼杀另外一款相似的软件
+
+继续翻`commit`，你还能发现他在之前的版本里面申请了[短信权限](https://sspai.com/post/23132)
+
+`Gmeek-html&lt;img width='759' height='333' alt='image' src='https://blog.traveler.dpdns.org/images/7/18.png' /&gt;`
+
+虽然这不代表他写了后门，但是他在官网明显写了`权限最小化`，这种[左右脑互搏](https://health.baidu.com/m/detail/ar_6778918713971224373)的现象还是挺搞笑的
+
+总之，这个`NekoType`就是用DeepSeek拉的一坨屎
+
+回到他的主页
+你可以发现他置顶了一个叫做[精液](https://baike.baidu.com/item/%E7%B2%BE%E6%B6%B2/787167)性能优化的仓库
+打开它，你就会发现它其实就是一个1.21.4的[Minecraft](https://minecraft.net) Fabric整合包，里面的内容也没多少
+就是vulkanMod加上一堆优化模组
+
+其他仓库也是十分搞笑，我就不一个个说了
 
 ### 高级对话
 
@@ -61,11 +84,19 @@ pages怎么打下来的？
 
 `Gmeek-html&lt;img width='338' height='120' alt='QQ_2026-12-11_17-08-51' src='https://blog.traveler.dpdns.org/images/7/10.png' /&gt;`
 
+```
+域名怎么不能攻击？
+```
+
 `Gmeek-html&lt;img width='312' height='533' alt='QQ_2026-12-11_17-09-57' src='https://blog.traveler.dpdns.org/images/7/11.png' /&gt;`
 
 `Gmeek-html&lt;img width='1149' height='495' alt='QQ_2026-12-11_17-10-03' src='https://blog.traveler.dpdns.org/images/7/11-1.png' /&gt;`
 
+啥都要打码
+
 `Gmeek-html&lt;img width='1161' height='445' alt='QQ_2026-12-11_17-10-36' src='https://blog.traveler.dpdns.org/images/7/12.png' /&gt;`
+
+'我们软件没root'
 
 `Gmeek-html&lt;img width='455' height='363' alt='QQ_2026-12-11_17-20-47' src='https://blog.traveler.dpdns.org/images/7/14.png' /&gt;`
 
